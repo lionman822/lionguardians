@@ -622,6 +622,17 @@ textarea:focus {
   color: #fff;
 }
 
+.admin-page {
+  min-height: calc(100vh - 72px);
+}
+
+.admin-title {
+  max-width: 860px;
+  font-size: 48px;
+  line-height: 1.08;
+  margin: 0;
+}
+
 .admin .eyebrow {
   color: var(--gold);
 }
@@ -683,6 +694,19 @@ textarea:focus {
 .chart-panel,
 .admin-panel {
   color: var(--ink);
+}
+
+.certificate-admin {
+  position: static;
+  color: var(--ink);
+}
+
+.compact-timeline {
+  width: 100%;
+}
+
+.compact-timeline .timeline-item {
+  grid-template-columns: 1fr;
 }
 
 .chart-panel canvas {

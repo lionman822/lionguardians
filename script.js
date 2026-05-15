@@ -83,13 +83,16 @@ function setAmount(amount) {
 
 function updateCertificate(overrides = {}) {
   Object.assign(supportState, overrides);
+  const titleEl = getById("certificateTitle");
+  if (!titleEl) return;
+
   const isMonthly = supportState.type === "monthly";
   const name = supportState.name || "待生成";
   const action = isMonthly ? "认养" : "投喂";
   const title = isMonthly ? "认养证书" : "投喂证书";
   const durationText = isMonthly ? `，认养时长 ${supportState.duration} 个月` : "";
 
-  getById("certificateTitle").textContent = title;
+  titleEl.textContent = title;
   getById("certificateName").textContent = name;
   getById("certificateBody").textContent =
     name === "待生成"
@@ -191,8 +194,11 @@ function downloadCertificate() {
 }
 
 function renderUsers() {
-  const query = getById("userSearch").value.trim().toLowerCase();
+  const search = getById("userSearch");
   const tbody = getById("userTable");
+  if (!search || !tbody) return;
+
+  const query = search.value.trim().toLowerCase();
   tbody.replaceChildren();
 
   users[activeUserTable]
@@ -210,6 +216,7 @@ function renderUsers() {
 
 function renderLionList() {
   const list = getById("lionList");
+  if (!list) return;
   list.replaceChildren();
   lions.forEach((lion, index) => {
     const li = document.createElement("li");
@@ -244,7 +251,7 @@ function renderLionList() {
 }
 
 function syncLionOptions() {
-  const selects = [getById("lionSelect"), getById("storyTarget")];
+  const selects = [getById("lionSelect"), getById("storyTarget")].filter(Boolean);
   selects.forEach((select) => {
     const current = select.value;
     select.replaceChildren(
@@ -262,6 +269,8 @@ function syncLionOptions() {
 }
 
 function refreshStats() {
+  if (!getById("metricRevenue")) return;
+
   const base = Math.max(1, Math.round((new Date(getById("dateTo").value) - new Date(getById("dateFrom").value)) / 86400000));
   const revenue = 2800 + base * 2671;
   const usersTotal = 240 + base * 73;
@@ -339,8 +348,12 @@ function drawLineChart(canvas, series, labels, colors) {
 }
 
 function drawCharts() {
+  const revenueChart = getById("revenueChart");
+  const sourceChart = getById("sourceChart");
+  if (!revenueChart || !sourceChart) return;
+
   drawLineChart(
-    getById("revenueChart"),
+    revenueChart,
     [
       [1400, 2100, 1900, 2600, 3100, 2800, 3400],
       [48, 60, 54, 76, 88, 82, 95].map((v) => v * 30),
@@ -350,7 +363,7 @@ function drawCharts() {
   );
 
   drawLineChart(
-    getById("sourceChart"),
+    sourceChart,
     [
       [320, 410, 380, 460, 520, 560, 640],
       [180, 260, 230, 300, 360, 350, 420],
@@ -363,6 +376,9 @@ function drawCharts() {
 
 function publishStory(event) {
   event.preventDefault();
+  const timeline = getById("timeline");
+  if (!timeline) return;
+
   const target = getById("storyTarget").value;
   const image = getById("storyImage").value.trim() || "https://images.unsplash.com/photo-1535941339077-2dd1c7963098?auto=format&fit=crop&w=900&q=80";
   const text = getById("storyText").value.trim() || "团队已更新本周图文动态，并同步至对应认养人。";
@@ -382,11 +398,21 @@ function publishStory(event) {
   p.textContent = text;
   copy.append(h3, p);
   article.append(time, img, copy);
-  getById("timeline").prepend(article);
+  timeline.prepend(article);
   event.currentTarget.reset();
 }
 
 function boot() {
+  const checkoutForm = getById("checkoutForm");
+  const lionSelect = getById("lionSelect");
+  const durationSelect = getById("durationSelect");
+  const downloadButton = getById("downloadCertificate");
+  const userSearch = getById("userSearch");
+  const refreshButton = getById("refreshStats");
+  const lionForm = getById("lionForm");
+  const adminCertificateForm = getById("adminCertificateForm");
+  const storyForm = getById("storyForm");
+
   document.querySelectorAll(".mode-button").forEach((button) => {
     button.addEventListener("click", () => setSupportType(button.dataset.type));
   });
@@ -395,30 +421,38 @@ function boot() {
     button.addEventListener("click", () => setAmount(button.dataset.amount));
   });
 
-  getById("lionSelect").addEventListener("change", (event) => {
-    supportState.lion = event.target.value;
-    updateCertificate();
-  });
-
-  getById("durationSelect").addEventListener("change", (event) => {
-    supportState.duration = Number(event.target.value);
-    updateCertificate();
-  });
-
-  getById("checkoutForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    updateCertificate({
-      name: String(form.get("name")).trim() || "Supporter",
-      lion: String(form.get("lion")),
-      duration: Number(form.get("duration")) || 1,
+  if (lionSelect) {
+    lionSelect.addEventListener("change", (event) => {
+      supportState.lion = event.target.value;
+      updateCertificate();
     });
-    const source = String(form.get("source"));
-    getById("successBox").hidden = false;
-    getById("whatsappLink").href = `https://wa.me/10000000000?text=${encodeURIComponent(`我已完成${supportState.lion}支持，来源：${source}，证书 ID：${certificateId()}`)}`;
-  });
+  }
 
-  getById("downloadCertificate").addEventListener("click", downloadCertificate);
+  if (durationSelect) {
+    durationSelect.addEventListener("change", (event) => {
+      supportState.duration = Number(event.target.value);
+      updateCertificate();
+    });
+  }
+
+  if (checkoutForm) {
+    checkoutForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      updateCertificate({
+        name: String(form.get("name")).trim() || "Supporter",
+        lion: String(form.get("lion")),
+        duration: Number(form.get("duration")) || 1,
+      });
+      const source = String(form.get("source"));
+      getById("successBox").hidden = false;
+      getById("whatsappLink").href = `https://wa.me/10000000000?text=${encodeURIComponent(`我已完成${supportState.lion}支持，来源：${source}，证书 ID：${certificateId()}`)}`;
+    });
+  }
+
+  if (downloadButton) {
+    downloadButton.addEventListener("click", downloadCertificate);
+  }
 
   document.querySelectorAll(".table-tab").forEach((button) => {
     button.addEventListener("click", () => {
@@ -428,38 +462,45 @@ function boot() {
     });
   });
 
-  getById("userSearch").addEventListener("input", renderUsers);
-  getById("refreshStats").addEventListener("click", refreshStats);
+  if (userSearch) userSearch.addEventListener("input", renderUsers);
+  if (refreshButton) refreshButton.addEventListener("click", refreshStats);
 
-  getById("lionForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = getById("lionName").value.trim();
-    const intro = getById("lionIntro").value.trim();
-    if (!name || !intro) return;
-    lions.push({ name, intro });
-    event.currentTarget.reset();
-    renderLionList();
-    syncLionOptions();
-  });
-
-  getById("adminCertificateForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    updateCertificate({
-      type: getById("adminType").value,
-      name: getById("adminName").value.trim() || "Supporter",
-      lion: getById("adminTarget").value.trim() || "晨光狮群",
-      date: getById("adminDate").value || today,
+  if (lionForm) {
+    lionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = getById("lionName").value.trim();
+      const intro = getById("lionIntro").value.trim();
+      if (!name || !intro) return;
+      lions.push({ name, intro });
+      event.currentTarget.reset();
+      renderLionList();
+      syncLionOptions();
     });
-    document.querySelector("#adopt").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+  }
 
-  getById("storyForm").addEventListener("submit", publishStory);
+  if (adminCertificateForm) {
+    adminCertificateForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateCertificate({
+        type: getById("adminType").value,
+        name: getById("adminName").value.trim() || "Supporter",
+        lion: getById("adminTarget").value.trim() || "晨光狮群",
+        date: getById("adminDate").value || today,
+      });
+
+      const target = document.querySelector("#adopt") || getById("certificateCard");
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  if (storyForm) storyForm.addEventListener("submit", publishStory);
   window.addEventListener("resize", drawCharts);
 
-  setSupportType("monthly");
+  if (checkoutForm) setSupportType("monthly");
   updateCertificate();
   renderUsers();
   renderLionList();
+  syncLionOptions();
   refreshStats();
 }
 

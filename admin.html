@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>后台管理端 | 认养狮群</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="返回认养狮群首页">
+        <span class="brand-mark">LP</span>
+        <span>
+          <strong>认养狮群</strong>
+          <small>Admin Console</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="后台导航">
+        <a href="index.html">返回首页</a>
+        <a href="index.html#adopt">用户端</a>
+        <a href="index.html#stories">动态</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="admin" class="band admin admin-page">
+        <div class="section-heading">
+          <p class="eyebrow">后台管理端</p>
+          <h1 class="admin-title">数据、用户、狮群与证书管理。</h1>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="field inline">
+            <label for="dateFrom">开始日期</label>
+            <input id="dateFrom" type="date" value="2026-05-01" />
+          </div>
+          <div class="field inline">
+            <label for="dateTo">结束日期</label>
+            <input id="dateTo" type="date" value="2026-05-15" />
+          </div>
+          <button class="button secondary" id="refreshStats" type="button">刷新统计</button>
+        </div>
+
+        <div class="metric-grid" aria-label="数据概览">
+          <article class="metric">
+            <span>总收入</span>
+            <strong id="metricRevenue">$42,860</strong>
+          </article>
+          <article class="metric">
+            <span>总人数</span>
+            <strong id="metricUsers">1,284</strong>
+          </article>
+          <article class="metric">
+            <span>月捐人数</span>
+            <strong id="metricMonthlyUsers">386</strong>
+          </article>
+          <article class="metric">
+            <span>月捐金额</span>
+            <strong id="metricMonthlyRevenue">$18,420</strong>
+          </article>
+          <article class="metric">
+            <span>投喂人数</span>
+            <strong id="metricFeedUsers">898</strong>
+          </article>
+          <article class="metric">
+            <span>投喂金额</span>
+            <strong id="metricFeedRevenue">$24,440</strong>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <section class="chart-panel">
+            <h3>每日收入与人数</h3>
+            <canvas id="revenueChart" width="640" height="280" aria-label="每日总收入曲线图"></canvas>
+          </section>
+          <section class="chart-panel">
+            <h3>用户来源</h3>
+            <canvas id="sourceChart" width="640" height="280" aria-label="用户来源曲线图"></canvas>
+          </section>
+        </div>
+
+        <div class="admin-grid">
+          <section class="admin-panel">
+            <div class="panel-heading">
+              <h3>用户管理</h3>
+              <input id="userSearch" type="search" placeholder="按昵称、电话或证书 ID 查找" />
+            </div>
+            <div class="table-tabs" role="tablist" aria-label="用户类型">
+              <button class="table-tab is-active" data-table="adoption" type="button">认养用户</button>
+              <button class="table-tab" data-table="feeding" type="button">投喂用户</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>用户</th>
+                    <th>时间</th>
+                    <th>金额</th>
+                    <th>总金额</th>
+                    <th>对象</th>
+                    <th>来源</th>
+                  </tr>
+                </thead>
+                <tbody id="userTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <h3>狮群管理</h3>
+            <form id="lionForm" class="stacked-form">
+              <div class="field">
+                <label for="lionName">新增狮群</label>
+                <input id="lionName" type="text" placeholder="狮群名称" />
+              </div>
+              <div class="field">
+                <label for="lionIntro">文字简介</label>
+                <textarea id="lionIntro" rows="3" placeholder="图片 + 文字介绍"></textarea>
+              </div>
+              <button class="button secondary" type="submit">新增狮群</button>
+            </form>
+            <ul class="lion-list" id="lionList"></ul>
+          </section>
+        </div>
+
+        <div class="admin-grid">
+          <section class="admin-panel">
+            <h3>证书生成</h3>
+            <form id="adminCertificateForm" class="stacked-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="adminName">用户昵称</label>
+                  <input id="adminName" type="text" value="Olivia" />
+                </div>
+                <div class="field">
+                  <label for="adminTarget">对象</label>
+                  <input id="adminTarget" type="text" value="晨光狮群" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="adminDate">日期</label>
+                  <input id="adminDate" type="date" value="2026-05-15" />
+                </div>
+                <div class="field">
+                  <label for="adminType">证书类型</label>
+                  <select id="adminType">
+                    <option value="monthly">认养证书</option>
+                    <option value="feeding">投喂证书</option>
+                  </select>
+                </div>
+              </div>
+              <button class="button secondary" type="submit">生成并预览</button>
+            </form>
+          </section>
+
+          <section class="certificate-panel certificate-admin" aria-live="polite">
+            <div class="certificate-card" id="certificateCard">
+              <p class="certificate-kicker">Lion Pride Adoption</p>
+              <h3 id="certificateTitle">认养证书</h3>
+              <p class="certificate-name" id="certificateName">待生成</p>
+              <p id="certificateBody">输入用户昵称、对象与日期后，将生成可下载证书。</p>
+              <div class="certificate-meta">
+                <span id="certificateTarget">对象：晨光狮群</span>
+                <span id="certificateDate">日期：2026-05-15</span>
+              </div>
+              <span class="certificate-id" id="certificateId">ID: LPA-20260515-0001</span>
+            </div>
+            <button class="button secondary full" id="downloadCertificate" type="button">下载证书</button>
+          </section>
+        </div>
+
+        <div class="admin-grid">
+          <section class="admin-panel">
+            <h3>动态更新</h3>
+            <form id="storyForm" class="stacked-form">
+              <div class="field">
+                <label for="storyTarget">选择对象</label>
+                <select id="storyTarget">
+                  <option>晨光狮群</option>
+                  <option>河湾狮群</option>
+                  <option>金合欢幼狮群</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="storyImage">上传图片地址</label>
+                <input id="storyImage" type="url" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label for="storyText">文字说明</label>
+                <textarea id="storyText" rows="4" placeholder="填写最新动态内容"></textarea>
+              </div>
+              <button class="button secondary" type="submit">发布到对应版块</button>
+            </form>
+          </section>
+
+          <section class="admin-panel">
+            <h3>动态预览</h3>
+            <div class="timeline compact-timeline" id="timeline">
+              <article class="timeline-item">
+                <time datetime="2026-05-15">2026.05.15</time>
+                <img
+                  src="https://images.unsplash.com/photo-1535941339077-2dd1c7963098?auto=format&fit=crop&w=900&q=80"
+                  alt="狮群动态预览"
+                />
+                <div>
+                  <h3>晨光狮群动态更新</h3>
+                  <p>后台发布的新内容会先在这里预览，再同步到对应狮群动态版块。</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

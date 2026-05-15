@@ -18,7 +18,6 @@
       <nav class="topnav" aria-label="主导航">
         <a href="#adopt">认养</a>
         <a href="#stories">动态</a>
-        <a href="#admin">后台</a>
         <a href="#contact">联系</a>
       </nav>
     </header>
@@ -82,9 +81,9 @@
             </p>
           </article>
           <article>
-            <h3>后台运营</h3>
+            <h3>透明反馈</h3>
             <p>
-              管理端提供收入、用户、来源、狮群内容、证书生成和动态发布工具，方便团队按时间区间追踪运营效果。
+              认养人与投喂用户可持续查看狮群图文动态、投喂记录和证书信息，让每次支持都有清晰去向。
             </p>
           </article>
         </div>
@@ -273,161 +272,6 @@
         </div>
       </section>
 
-      <section id="admin" class="band admin">
-        <div class="section-heading">
-          <p class="eyebrow">后台管理端</p>
-          <h2>数据、用户、狮群与证书管理。</h2>
-        </div>
-
-        <div class="admin-toolbar">
-          <div class="field inline">
-            <label for="dateFrom">开始日期</label>
-            <input id="dateFrom" type="date" value="2026-05-01" />
-          </div>
-          <div class="field inline">
-            <label for="dateTo">结束日期</label>
-            <input id="dateTo" type="date" value="2026-05-15" />
-          </div>
-          <button class="button secondary" id="refreshStats" type="button">刷新统计</button>
-        </div>
-
-        <div class="metric-grid" aria-label="数据概览">
-          <article class="metric">
-            <span>总收入</span>
-            <strong id="metricRevenue">$42,860</strong>
-          </article>
-          <article class="metric">
-            <span>总人数</span>
-            <strong id="metricUsers">1,284</strong>
-          </article>
-          <article class="metric">
-            <span>月捐人数</span>
-            <strong id="metricMonthlyUsers">386</strong>
-          </article>
-          <article class="metric">
-            <span>月捐金额</span>
-            <strong id="metricMonthlyRevenue">$18,420</strong>
-          </article>
-          <article class="metric">
-            <span>投喂人数</span>
-            <strong id="metricFeedUsers">898</strong>
-          </article>
-          <article class="metric">
-            <span>投喂金额</span>
-            <strong id="metricFeedRevenue">$24,440</strong>
-          </article>
-        </div>
-
-        <div class="chart-grid">
-          <section class="chart-panel">
-            <h3>每日收入与人数</h3>
-            <canvas id="revenueChart" width="640" height="280" aria-label="每日总收入曲线图"></canvas>
-          </section>
-          <section class="chart-panel">
-            <h3>用户来源</h3>
-            <canvas id="sourceChart" width="640" height="280" aria-label="用户来源曲线图"></canvas>
-          </section>
-        </div>
-
-        <div class="admin-grid">
-          <section class="admin-panel">
-            <div class="panel-heading">
-              <h3>用户管理</h3>
-              <input id="userSearch" type="search" placeholder="按昵称、电话或证书 ID 查找" />
-            </div>
-            <div class="table-tabs" role="tablist" aria-label="用户类型">
-              <button class="table-tab is-active" data-table="adoption" type="button">认养用户</button>
-              <button class="table-tab" data-table="feeding" type="button">投喂用户</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>用户</th>
-                    <th>时间</th>
-                    <th>金额</th>
-                    <th>总金额</th>
-                    <th>对象</th>
-                    <th>来源</th>
-                  </tr>
-                </thead>
-                <tbody id="userTable"></tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="admin-panel">
-            <h3>狮群管理</h3>
-            <form id="lionForm" class="stacked-form">
-              <div class="field">
-                <label for="lionName">新增狮群</label>
-                <input id="lionName" type="text" placeholder="狮群名称" />
-              </div>
-              <div class="field">
-                <label for="lionIntro">文字简介</label>
-                <textarea id="lionIntro" rows="3" placeholder="图片 + 文字介绍"></textarea>
-              </div>
-              <button class="button secondary" type="submit">新增狮群</button>
-            </form>
-            <ul class="lion-list" id="lionList"></ul>
-          </section>
-        </div>
-
-        <div class="admin-grid">
-          <section class="admin-panel">
-            <h3>证书生成</h3>
-            <form id="adminCertificateForm" class="stacked-form">
-              <div class="form-grid">
-                <div class="field">
-                  <label for="adminName">用户昵称</label>
-                  <input id="adminName" type="text" value="Olivia" />
-                </div>
-                <div class="field">
-                  <label for="adminTarget">对象</label>
-                  <input id="adminTarget" type="text" value="晨光狮群" />
-                </div>
-              </div>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="adminDate">日期</label>
-                  <input id="adminDate" type="date" value="2026-05-15" />
-                </div>
-                <div class="field">
-                  <label for="adminType">证书类型</label>
-                  <select id="adminType">
-                    <option value="monthly">认养证书</option>
-                    <option value="feeding">投喂证书</option>
-                  </select>
-                </div>
-              </div>
-              <button class="button secondary" type="submit">生成并预览</button>
-            </form>
-          </section>
-
-          <section class="admin-panel">
-            <h3>动态更新</h3>
-            <form id="storyForm" class="stacked-form">
-              <div class="field">
-                <label for="storyTarget">选择对象</label>
-                <select id="storyTarget">
-                  <option>晨光狮群</option>
-                  <option>河湾狮群</option>
-                  <option>金合欢幼狮群</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="storyImage">上传图片地址</label>
-                <input id="storyImage" type="url" placeholder="https://..." />
-              </div>
-              <div class="field">
-                <label for="storyText">文字说明</label>
-                <textarea id="storyText" rows="4" placeholder="填写最新动态内容"></textarea>
-              </div>
-              <button class="button secondary" type="submit">发布到对应版块</button>
-            </form>
-          </section>
-        </div>
-      </section>
     </main>
 
     <footer id="contact" class="footer">
