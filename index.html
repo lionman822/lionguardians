@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>认养狮群 | Lion Pride Adoption</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="认养狮群首页">
+        <span class="brand-mark">LP</span>
+        <span>
+          <strong>认养狮群</strong>
+          <small>Lion Pride Adoption</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#adopt">认养</a>
+        <a href="#stories">动态</a>
+        <a href="#admin">后台</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-media" aria-label="狮群栖息地照片">
+          <img
+            src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1600&q=85"
+            alt="草原上的成年狮子"
+          />
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">长期守护 · 月捐认养 · 单次投喂</p>
+          <h1>
+            <span>把每一次支持，</span>
+            <span>变成狮群</span>
+            <span>可持续的生活</span>
+            <span>资源。</span>
+          </h1>
+          <p class="hero-copy">
+            平台连接海外保护机构与公众支持者，提供狮群介绍、认养权益、投喂记录、证书下载和狮群动态更新。用户可通过 WhatsApp 进入，也可在网站完成选择、填写地址和证书生成。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#adopt">立即认养</a>
+            <a class="button secondary" href="#prides">查看狮群</a>
+          </div>
+          <dl class="hero-stats" aria-label="机构数据概览">
+            <div>
+              <dt>12</dt>
+              <dd>长期守护狮群</dd>
+            </div>
+            <div>
+              <dt>4,860</dt>
+              <dd>累计支持者</dd>
+            </div>
+            <div>
+              <dt>98%</dt>
+              <dd>资金流向公开</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="band intro">
+        <div class="section-heading">
+          <p class="eyebrow">机构简介</p>
+          <h2>为狮群建立透明、可追踪的公众支持入口。</h2>
+        </div>
+        <div class="intro-grid">
+          <article>
+            <h3>保护机构</h3>
+            <p>
+              项目聚焦草原狮群的日常食物、医疗检查、栖息地巡护和救助记录，通过图片、文字和时间线持续向认养人反馈。
+            </p>
+          </article>
+          <article>
+            <h3>用户路径</h3>
+            <p>
+              WhatsApp 进入后，用户浏览首页介绍，选择长期认养或单次投喂，填写联系和地址信息，完成支付后下载对应证书。
+            </p>
+          </article>
+          <article>
+            <h3>后台运营</h3>
+            <p>
+              管理端提供收入、用户、来源、狮群内容、证书生成和动态发布工具，方便团队按时间区间追踪运营效果。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="adopt" class="band adopt-area">
+        <div class="section-heading">
+          <p class="eyebrow">用户端</p>
+          <h2>选择支持方式</h2>
+        </div>
+        <div class="adopt-grid">
+          <form class="checkout" id="checkoutForm">
+            <div class="mode-switch" role="tablist" aria-label="支持方式">
+              <button type="button" class="mode-button is-active" data-type="monthly" role="tab" aria-selected="true">
+                长期认养
+              </button>
+              <button type="button" class="mode-button" data-type="feeding" role="tab" aria-selected="false">
+                单次投喂
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="lionSelect">选择对象</label>
+              <select id="lionSelect" name="lion">
+                <option value="晨光狮群">晨光狮群</option>
+                <option value="河湾狮群">河湾狮群</option>
+                <option value="金合欢幼狮群">金合欢幼狮群</option>
+              </select>
+            </div>
+
+            <fieldset class="amount-group">
+              <legend>选择支付金额</legend>
+              <div class="amount-buttons">
+                <button type="button" class="amount-button is-active" data-amount="19">$19</button>
+                <button type="button" class="amount-button" data-amount="49">$49</button>
+                <button type="button" class="amount-button" data-amount="99">$99</button>
+                <button type="button" class="amount-button" data-amount="199">$199</button>
+              </div>
+            </fieldset>
+
+            <div class="field duration-field">
+              <label for="durationSelect">选择认养时长</label>
+              <select id="durationSelect" name="duration">
+                <option value="1">1 个月</option>
+                <option value="3">3 个月</option>
+                <option value="6">6 个月</option>
+                <option value="12">12 个月</option>
+              </select>
+            </div>
+
+            <div class="benefits">
+              <h3>查看认养权益</h3>
+              <ul id="benefitList">
+                <li>专属认养证书与证书下载地址</li>
+                <li>每月狮群图文动态与投喂记录</li>
+                <li>WhatsApp 社群进展提醒</li>
+              </ul>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="supporterName">昵称</label>
+                <input id="supporterName" name="name" type="text" placeholder="例如：Simba" required />
+              </div>
+              <div class="field">
+                <label for="phone">电话号码</label>
+                <input id="phone" name="phone" type="tel" placeholder="+1 000 000 0000" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">收件地址</label>
+              <textarea id="address" name="address" rows="3" placeholder="用于邮寄纪念物或机构资料" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="sourceSelect">用户来源</label>
+              <select id="sourceSelect" name="source">
+                <option>WhatsApp</option>
+                <option>Instagram</option>
+                <option>TikTok</option>
+                <option>YouTube</option>
+                <option>Facebook</option>
+              </select>
+            </div>
+
+            <div class="checkout-actions">
+              <button class="button primary" type="submit">模拟支付并生成证书</button>
+              <a class="button whatsapp" id="whatsappLink" href="https://wa.me/10000000000" target="_blank" rel="noreferrer">
+                WhatsApp 引导添加
+              </a>
+            </div>
+          </form>
+
+          <aside class="certificate-panel" aria-live="polite">
+            <div class="certificate-card" id="certificateCard">
+              <p class="certificate-kicker">Lion Pride Adoption</p>
+              <h3 id="certificateTitle">认养证书</h3>
+              <p class="certificate-name" id="certificateName">待生成</p>
+              <p id="certificateBody">选择狮群、金额与认养时长后，将生成可下载证书。</p>
+              <div class="certificate-meta">
+                <span id="certificateTarget">对象：晨光狮群</span>
+                <span id="certificateDate">日期：2026-05-15</span>
+              </div>
+              <span class="certificate-id" id="certificateId">ID: LPA-20260515-0001</span>
+            </div>
+            <button class="button secondary full" id="downloadCertificate" type="button">下载证书</button>
+            <div class="success-box" id="successBox" hidden>
+              <strong>支付模拟完成</strong>
+              <p>已进入落地页流程：添加 WhatsApp，并下载本次支持证书。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="prides" class="band prides">
+        <div class="section-heading">
+          <p class="eyebrow">狮群简介</p>
+          <h2>选择你想持续关注的对象。</h2>
+        </div>
+        <div class="pride-grid" id="prideGrid">
+          <article class="pride-card">
+            <img
+              src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?auto=format&fit=crop&w=900&q=82"
+              alt="晨光狮群"
+            />
+            <div>
+              <h3>晨光狮群</h3>
+              <p>成年雌狮带领的稳定狮群，重点支持日常巡护、饮水点维护和夜间监测。</p>
+              <span>7 名成员 · 巡护中</span>
+            </div>
+          </article>
+          <article class="pride-card">
+            <img
+              src="https://images.unsplash.com/photo-1552410260-0fd9b577afa6?auto=format&fit=crop&w=900&q=82"
+              alt="河湾狮群"
+            />
+            <div>
+              <h3>河湾狮群</h3>
+              <p>靠近季节性河道活动，近期需要补充定位追踪和兽医健康检查预算。</p>
+              <span>5 名成员 · 重点观察</span>
+            </div>
+          </article>
+          <article class="pride-card">
+            <img
+              src="https://images.unsplash.com/photo-1519066629447-267fffa62d4b?auto=format&fit=crop&w=900&q=82"
+              alt="金合欢幼狮群"
+            />
+            <div>
+              <h3>金合欢幼狮群</h3>
+              <p>幼狮成长阶段需要稳定营养与疫苗记录，适合长期认养人持续跟进。</p>
+              <span>4 名成员 · 成长记录</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="stories" class="band stories">
+        <div class="section-heading">
+          <p class="eyebrow">狮群动态</p>
+          <h2>按时间线更新最新图文内容。</h2>
+        </div>
+        <div class="timeline" id="timeline">
+          <article class="timeline-item">
+            <time datetime="2026-05-14">2026.05.14</time>
+            <img
+              src="https://images.unsplash.com/photo-1516728778615-2d590ea1856f?auto=format&fit=crop&w=900&q=80"
+              alt="草原巡护车视角"
+            />
+            <div>
+              <h3>河湾狮群完成夜间定位巡护</h3>
+              <p>巡护员记录到 5 名成员活动轨迹，饮水点状态正常，本周将补充兽医观察。</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <time datetime="2026-05-08">2026.05.08</time>
+            <img
+              src="https://images.unsplash.com/photo-1535941339077-2dd1c7963098?auto=format&fit=crop&w=900&q=80"
+              alt="狮子侧脸"
+            />
+            <div>
+              <h3>晨光狮群投喂记录已更新</h3>
+              <p>本次投喂完成后，团队同步拍摄图文记录，并向认养人发送 WhatsApp 提醒。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="admin" class="band admin">
+        <div class="section-heading">
+          <p class="eyebrow">后台管理端</p>
+          <h2>数据、用户、狮群与证书管理。</h2>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="field inline">
+            <label for="dateFrom">开始日期</label>
+            <input id="dateFrom" type="date" value="2026-05-01" />
+          </div>
+          <div class="field inline">
+            <label for="dateTo">结束日期</label>
+            <input id="dateTo" type="date" value="2026-05-15" />
+          </div>
+          <button class="button secondary" id="refreshStats" type="button">刷新统计</button>
+        </div>
+
+        <div class="metric-grid" aria-label="数据概览">
+          <article class="metric">
+            <span>总收入</span>
+            <strong id="metricRevenue">$42,860</strong>
+          </article>
+          <article class="metric">
+            <span>总人数</span>
+            <strong id="metricUsers">1,284</strong>
+          </article>
+          <article class="metric">
+            <span>月捐人数</span>
+            <strong id="metricMonthlyUsers">386</strong>
+          </article>
+          <article class="metric">
+            <span>月捐金额</span>
+            <strong id="metricMonthlyRevenue">$18,420</strong>
+          </article>
+          <article class="metric">
+            <span>投喂人数</span>
+            <strong id="metricFeedUsers">898</strong>
+          </article>
+          <article class="metric">
+            <span>投喂金额</span>
+            <strong id="metricFeedRevenue">$24,440</strong>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <section class="chart-panel">
+            <h3>每日收入与人数</h3>
+            <canvas id="revenueChart" width="640" height="280" aria-label="每日总收入曲线图"></canvas>
+          </section>
+          <section class="chart-panel">
+            <h3>用户来源</h3>
+            <canvas id="sourceChart" width="640" height="280" aria-label="用户来源曲线图"></canvas>
+          </section>
+        </div>
+
+        <div class="admin-grid">
+          <section class="admin-panel">
+            <div class="panel-heading">
+              <h3>用户管理</h3>
+              <input id="userSearch" type="search" placeholder="按昵称、电话或证书 ID 查找" />
+            </div>
+            <div class="table-tabs" role="tablist" aria-label="用户类型">
+              <button class="table-tab is-active" data-table="adoption" type="button">认养用户</button>
+              <button class="table-tab" data-table="feeding" type="button">投喂用户</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>用户</th>
+                    <th>时间</th>
+                    <th>金额</th>
+                    <th>总金额</th>
+                    <th>对象</th>
+                    <th>来源</th>
+                  </tr>
+                </thead>
+                <tbody id="userTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <h3>狮群管理</h3>
+            <form id="lionForm" class="stacked-form">
+              <div class="field">
+                <label for="lionName">新增狮群</label>
+                <input id="lionName" type="text" placeholder="狮群名称" />
+              </div>
+              <div class="field">
+                <label for="lionIntro">文字简介</label>
+                <textarea id="lionIntro" rows="3" placeholder="图片 + 文字介绍"></textarea>
+              </div>
+              <button class="button secondary" type="submit">新增狮群</button>
+            </form>
+            <ul class="lion-list" id="lionList"></ul>
+          </section>
+        </div>
+
+        <div class="admin-grid">
+          <section class="admin-panel">
+            <h3>证书生成</h3>
+            <form id="adminCertificateForm" class="stacked-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="adminName">用户昵称</label>
+                  <input id="adminName" type="text" value="Olivia" />
+                </div>
+                <div class="field">
+                  <label for="adminTarget">对象</label>
+                  <input id="adminTarget" type="text" value="晨光狮群" />
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="adminDate">日期</label>
+                  <input id="adminDate" type="date" value="2026-05-15" />
+                </div>
+                <div class="field">
+                  <label for="adminType">证书类型</label>
+                  <select id="adminType">
+                    <option value="monthly">认养证书</option>
+                    <option value="feeding">投喂证书</option>
+                  </select>
+                </div>
+              </div>
+              <button class="button secondary" type="submit">生成并预览</button>
+            </form>
+          </section>
+
+          <section class="admin-panel">
+            <h3>动态更新</h3>
+            <form id="storyForm" class="stacked-form">
+              <div class="field">
+                <label for="storyTarget">选择对象</label>
+                <select id="storyTarget">
+                  <option>晨光狮群</option>
+                  <option>河湾狮群</option>
+                  <option>金合欢幼狮群</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="storyImage">上传图片地址</label>
+                <input id="storyImage" type="url" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label for="storyText">文字说明</label>
+                <textarea id="storyText" rows="4" placeholder="填写最新动态内容"></textarea>
+              </div>
+              <button class="button secondary" type="submit">发布到对应版块</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="footer">
+      <div>
+        <p class="eyebrow">联系我们</p>
+        <h2>海外社交媒体与邮箱入口</h2>
+      </div>
+      <div class="contact-links">
+        <a href="https://wa.me/10000000000" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+        <a href="mailto:care@lionpride.org">care@lionpride.org</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
